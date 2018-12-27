@@ -1,6 +1,7 @@
 This is a wxWidgets part implementation that *attempts* to solve the relocation issue by specifying --prefix etc. but it turns out not worth at all :(
 
 ```yaml
+parts:
   wxwidgets-3-0:
     after:
     - ccache
@@ -189,8 +190,8 @@ This is a wxWidgets part implementation that *attempts* to solve the relocation 
         --force \
         --relative \
         --symbolic \
-        "${SNAPCRAFT_STAGE}"/lib/wx/config/* \
-        "${SNAPCRAFT_STAGE}"/bin/wx-config
+        "${SNAPCRAFT_PART_INSTALL}"/lib/wx/config/* \
+        "${SNAPCRAFT_PART_INSTALL}"/bin/wx-config
 
     #override-stage: |
       #set \
